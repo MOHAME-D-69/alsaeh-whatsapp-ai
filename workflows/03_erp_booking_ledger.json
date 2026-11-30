@@ -1,0 +1,2147 @@
+{
+  "id": "SANITIZED_WORKFLOW_ID",
+  "name": "Alsaeh ERP Booking Ledger",
+  "active": false,
+  "isArchived": false,
+  "triggerCount": 0,
+  "nodeCount": 45,
+  "createdAt": "2026-11-06T17:09:50.168Z",
+  "updatedAt": "2026-11-27T12:59:34.522Z",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "callerPolicy": "workflowsFromAList",
+    "callerIds": "8xfrZVysY5gktrT9",
+    "binaryMode": "separate",
+    "errorWorkflow": "8xfrZVysY5gktrT9"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "Idempotent production ERP booking ledger with TEST_MODE=false enforcement, restricted test-chat gating, 60s price freshness, and mutex concurrency control.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Validate Ledger Input": {
+      "main": [
+        [
+          {
+            "node": "Hash Approved Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash Approved Payload": {
+      "main": [
+        [
+          {
+            "node": "Ledger Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Ledger Control": {
+      "main": [
+        [
+          {
+            "node": "Verify Single Control Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conditionally Reserve Control": {
+      "main": [
+        [
+          {
+            "node": "Read Control Ownership",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Control Ownership": {
+      "main": [
+        [
+          {
+            "node": "Require Control Ownership",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Booking Attempts": {
+      "main": [
+        [
+          {
+            "node": "Decide Ledger Transition",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decide Ledger Transition": {
+      "main": [
+        [
+          {
+            "node": "New Attempt?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New Attempt?": {
+      "main": [
+        [
+          {
+            "node": "Persist SUBMITTING",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Settle Pending Attempt?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Persist SUBMITTING": {
+      "main": [
+        [
+          {
+            "node": "Read Persisted Attempt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Persisted Attempt": {
+      "main": [
+        [
+          {
+            "node": "Verify Durable Transition",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Durable Transition": {
+      "main": [
+        [
+          {
+            "node": "Retain Ledger Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retain Ledger Result": {
+      "main": [
+        [
+          {
+            "node": "Release Own Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Release Own Control": {
+      "main": [
+        [
+          {
+            "node": "Read Released Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Released Control": {
+      "main": [
+        [
+          {
+            "node": "Return Non-Sending Ledger Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settle Pending Attempt?": {
+      "main": [
+        [
+          {
+            "node": "Persist Final Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Existing Attempt No Retry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Persist Final Outcome": {
+      "main": [
+        [
+          {
+            "node": "Read Persisted Attempt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Existing Attempt No Retry": {
+      "main": [
+        [
+          {
+            "node": "Retain Ledger Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guard ERP Transport": {
+      "main": [
+        [
+          {
+            "node": "Validate Ledger Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ledger Request": {
+      "main": [
+        [
+          {
+            "node": "Guard ERP Transport",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ledger Context": {
+      "main": [
+        [
+          {
+            "node": "Is ERP Submission?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is ERP Submission?": {
+      "main": [
+        [
+          {
+            "node": "Read ERP Approval Receipts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read Ledger Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read ERP Approval Receipts": {
+      "main": [
+        [
+          {
+            "node": "Require Current ERP Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Require Current ERP Approval": {
+      "main": [
+        [
+          {
+            "node": "Read Ledger Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Return Non-Sending Ledger Result": {
+      "main": [
+        [
+          {
+            "node": "ERP Dispatch Reserved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ERP Dispatch Reserved?": {
+      "main": [
+        [
+          {
+            "node": "Prepare ERP Authentication",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Ledger Without Dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit Approved ERP Booking": {
+      "main": [
+        [
+          {
+            "node": "Classify ERP Submission",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Classify ERP Submission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify ERP Submission": {
+      "main": [
+        [
+          {
+            "node": "Persist ERP Submission Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return ERP Reconciliation Required",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Persist ERP Submission Outcome": {
+      "main": [
+        [
+          {
+            "node": "Read Settled ERP Attempt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return ERP Reconciliation Required",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Settled ERP Attempt": {
+      "main": [
+        [
+          {
+            "node": "Return Verified ERP Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return ERP Reconciliation Required",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare ERP Authentication": {
+      "main": [
+        [
+          {
+            "node": "ERP Login - Fresh Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ERP Login - Fresh Token": {
+      "main": [
+        [
+          {
+            "node": "Validate ERP Login",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Validate ERP Login",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate ERP Login": {
+      "main": [
+        [
+          {
+            "node": "ERP Authentication Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ERP Authentication Failed - No Dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ERP Authentication Valid?": {
+      "main": [
+        [
+          {
+            "node": "Submit Approved ERP Booking",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Retry Transient ERP Login?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ERP Authentication Failed - No Dispatch": {
+      "main": [
+        [
+          {
+            "node": "Classify ERP Submission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Single Control Row": {
+      "main": [
+        [
+          {
+            "node": "Ledger Control Available?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ledger Control Available?": {
+      "main": [
+        [
+          {
+            "node": "Conditionally Reserve Control",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait For Ledger Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Require Control Ownership": {
+      "main": [
+        [
+          {
+            "node": "Ledger Control Owned?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ledger Control Owned?": {
+      "main": [
+        [
+          {
+            "node": "Read Booking Attempts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait For Ledger Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait For Ledger Control": {
+      "main": [
+        [
+          {
+            "node": "Bound Ledger Control Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bound Ledger Control Wait": {
+      "main": [
+        [
+          {
+            "node": "Read Ledger Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retry Transient ERP Login?": {
+      "main": [
+        [
+          {
+            "node": "Wait Before ERP Login Retry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ERP Authentication Failed - No Dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Before ERP Login Retry": {
+      "main": [
+        [
+          {
+            "node": "Prepare ERP Authentication",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "action"
+            },
+            {
+              "name": "instance_id"
+            },
+            {
+              "name": "chat_id"
+            },
+            {
+              "name": "approval_row_id"
+            },
+            {
+              "name": "payload",
+              "type": "object"
+            },
+            {
+              "name": "claim_owner"
+            },
+            {
+              "name": "outcome"
+            },
+            {
+              "name": "booking_ids",
+              "type": "array"
+            },
+            {
+              "name": "response_verified",
+              "type": "boolean"
+            },
+            {
+              "name": "test_mode",
+              "type": "boolean"
+            },
+            {
+              "name": "approval_receipt_id"
+            },
+            {
+              "name": "approval_received_at"
+            },
+            {
+              "name": "caller_execution_id"
+            },
+            {
+              "name": "prices_fetched_at"
+            },
+            {
+              "name": "restrict_whatsapp_to_test_numbers",
+              "type": "boolean"
+            },
+            {
+              "name": "authorized_test_chat_id"
+            }
+          ]
+        }
+      },
+      "id": "a58bef2d-3bae-4bc0-add2-0c7f5f0f6856",
+      "name": "Ledger Request",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -48,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items=$input.all();if(items.length!==1)throw Error('LEDGER_ONE_REQUEST_REQUIRED');\nconst p=items[0].json;\nif(!['reserve','settle','submit'].includes(p.action))throw Error('LEDGER_INVALID_ACTION');\nfor(const k of ['instance_id','chat_id','approval_row_id'])if(typeof p[k]!=='string'||!p[k].trim()||p[k].length>200)throw Error('LEDGER_INVALID_IDENTITY');\nif(!/^[1-9][0-9]*$/.test(p.approval_row_id))throw Error('LEDGER_APPROVAL_ROW_REQUIRED');\nif(!p.payload||typeof p.payload!=='object'||Array.isArray(p.payload))throw Error('LEDGER_PAYLOAD_REQUIRED');\nfunction stable(v){if(Array.isArray(v))return '['+v.map(stable).join(',')+']';if(v&&typeof v==='object'){if(Object.keys(v).some(k=>/password|token|authorization|apikey|api_key/i.test(k)))throw Error('LEDGER_SECRET_INPUT_REJECTED');return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}';}if(v===undefined||typeof v==='number'&&!Number.isFinite(v))throw Error('LEDGER_INVALID_JSON');return JSON.stringify(v);}\nconst submit = p.action === 'submit';\nconst authorization = submit ? $('Guard ERP Transport').first().json.dispatch_authorization : null;\nconst restrictToTest = p.restrict_whatsapp_to_test_numbers !== false;\nconst authorizedTestChatId = String(p.authorized_test_chat_id ?? '').trim();\nif (submit) {\n  if (p.test_mode !== false || authorization?.contract !== 'alsaeh-erp-production-v1') throw Error('ERP_BOOKING_DISABLED_IN_TEST_MODE');\n  if (restrictToTest && (!authorizedTestChatId || p.chat_id.trim() !== authorizedTestChatId)) throw Error('ERP_RESTRICTED_TO_TEST_IDENTITY');\n  if (!['onewayTrip', 'roundTrip', 'multiStop'].includes(p.payload.trip_type)) throw Error('ERP_BOOKING_TYPE_UNSUPPORTED');\n  if (!/^wa\\|/.test(p.chat_id) || !/^[1-9][0-9]*$/.test(p.approval_receipt_id ?? '') ||\n      !/^[1-9][0-9]*$/.test(p.caller_execution_id ?? '') ||\n      Number(p.approval_receipt_id) <= Number(p.approval_row_id)) throw Error('ERP_APPROVAL_RECEIPT_INVALID');\n  const pricedAt = Date.parse(p.prices_fetched_at);\n  if (!Number.isFinite(Date.parse(p.approval_received_at)) || !Number.isFinite(pricedAt) ||\n      pricedAt > Date.now() || Date.now() - pricedAt > 60000) throw Error('ERP_PRICE_OR_APPROVAL_STALE');\n}\nconst payload_canonical=stable(p.payload);\nif(payload_canonical.length>20000)throw Error('LEDGER_PAYLOAD_TOO_LARGE');\nconst request_id=JSON.stringify(['alsaeh-booking-v1',p.instance_id.trim(),p.chat_id.trim(),p.approval_row_id]);\nif (submit && request_id !== authorization.request_id) throw Error('ERP_DISPATCH_REQUEST_MISMATCH');\nconst execution_owner=String($execution.id||'');if(!execution_owner)throw Error('LEDGER_EXECUTION_ID_REQUIRED');\nlet booking_ids=[];\nif(p.action==='settle'){\n if(typeof p.claim_owner!=='string'||!p.claim_owner)throw Error('LEDGER_CLAIM_OWNER_REQUIRED');\n if(!['CONFIRMED','UNKNOWN'].includes(p.outcome))throw Error('LEDGER_INVALID_OUTCOME');\n if(p.outcome==='CONFIRMED'){\n booking_ids=(p.booking_ids||[]).map(String);\n if(p.response_verified!==true||!booking_ids.length||booking_ids.some(x=>!/^[1-9][0-9]{0,19}$/.test(x))||new Set(booking_ids).size!==booking_ids.length)throw Error('LEDGER_CONFIRMED_RESPONSE_REQUIRED');\n }\n}\nreturn [{ json: {\n  action: p.action,\n  request_id,\n  customer_scope: JSON.stringify(['alsaeh-booking-v1', p.instance_id.trim(), p.chat_id.trim()]),\n  payload_canonical,\n  execution_owner,\n  claim_owner: p.claim_owner || '',\n  outcome: p.outcome || '',\n  booking_ids: JSON.stringify(booking_ids),\n  instance_id: p.instance_id.trim(),\n  chat_id: p.chat_id.trim(),\n  approval_receipt_id: p.approval_receipt_id ?? '',\n  approval_received_at: p.approval_received_at ?? '',\n  caller_execution_id: p.caller_execution_id ?? '',\n  prices_fetched_at: p.prices_fetched_at ?? '',\n  test_mode: p.test_mode,\n  restrict_whatsapp_to_test_numbers: restrictToTest,\n  authorized_test_chat_id: authorizedTestChatId,\n  ...(submit ? { dispatch_authorization: authorization } : {}),\n} }];"
+      },
+      "id": "0b979331-54a9-4b79-a934-7bfecf34a1fa",
+      "name": "Validate Ledger Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "value": "={{ $json.payload_canonical }}",
+        "dataPropertyName": "payload_hash"
+      },
+      "id": "8488ec74-0344-4ec1-bde8-95058296a49d",
+      "name": "Hash Approved Payload",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        672,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const {payload_canonical,...p}=$input.first().json;\nif(!/^[a-f0-9]{64}$/i.test(p.payload_hash||''))throw Error('LEDGER_HASH_INVALID');\nif (p.action === 'submit') {\n  const authorization = p.dispatch_authorization;\n  const restrictionOk = p.restrict_whatsapp_to_test_numbers === false ||\n    (!!p.authorized_test_chat_id && p.chat_id === p.authorized_test_chat_id);\n  const permitted = p.test_mode === false &&\n    restrictionOk &&\n    authorization?.contract === 'alsaeh-erp-production-v1' &&\n    authorization?.request_id === p.request_id;\n  if (!permitted) throw Error('ERP_DISPATCH_PAYLOAD_OR_POLICY_MISMATCH');\n  return [{ json: { ...p, erp_dispatch_authorized: true } }];\n}\nreturn [{json:p}];"
+      },
+      "id": "ec378935-a8f7-4fb4-b7d2-604068e1e907",
+      "name": "Ledger Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tSZRK7rdFFFz937e",
+          "cachedResultName": "saeh_erp_booking_ledger"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "kind",
+              "keyValue": "control"
+            },
+            {
+              "keyName": "request_id",
+              "keyValue": "__booking_ledger_mutex_v1__"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "62ba7358-715c-4d76-8c89-960fd02f8760",
+      "name": "Read Ledger Control",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1792,
+        256
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows=$input.all().map(x=>x.json).filter(r=>r.id!==undefined);\nif(rows.length!==1||rows[0].id!==1||rows[0].kind!=='control'||rows[0].request_id!=='__booking_ledger_mutex_v1__')throw Error('LEDGER_CONTROL_INVALID_MANUAL_REVIEW');\nconst r=rows[0],c=$('Ledger Context').first().json;\nconst free=r.state==='FREE'&&r.owner==='';\nconst held=r.state==='HELD'&&typeof r.owner==='string'&&r.owner.length>0;\nif(!free&&!held)throw Error('LEDGER_CONTROL_INVALID_MANUAL_REVIEW');\nif(free&&c.action==='submit'){\n const pricedAt=Date.parse(c.prices_fetched_at);\n if(!Number.isFinite(pricedAt)||pricedAt>Date.now()||Date.now()-pricedAt>60000)throw Error('ERP_PRICE_STALE_BEFORE_LEDGER_CLAIM');\n}\nreturn [{json:{...c,control_available:free}}];"
+      },
+      "id": "fe1e64fe-d2df-481f-a555-d08dbcdb276e",
+      "name": "Verify Single Control Row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2016,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tSZRK7rdFFFz937e",
+          "cachedResultName": "saeh_erp_booking_ledger"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyValue": "1"
+            },
+            {
+              "keyName": "kind",
+              "keyValue": "control"
+            },
+            {
+              "keyName": "state",
+              "keyValue": "FREE"
+            },
+            {
+              "keyName": "owner"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "state": "HELD",
+            "owner": "={{ $('Ledger Context').first().json.execution_owner }}",
+            "reason": "Reservation in progress; never auto-expire"
+          },
+          "schema": [
+            {
+              "id": "state",
+              "displayName": "state",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "owner",
+              "displayName": "owner",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2fdaa319-b8f0-4bea-b7c2-e46657498fe1",
+      "name": "Conditionally Reserve Control",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2464,
+        256
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tSZRK7rdFFFz937e",
+          "cachedResultName": "saeh_erp_booking_ledger"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyValue": "1"
+            },
+            {
+              "keyName": "kind",
+              "keyValue": "control"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "f26b455d-1fab-4e2f-bbc5-471901bf6a8c",
+      "name": "Read Control Ownership",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2688,
+        256
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows=$input.all().map(x=>x.json).filter(r=>r.id!==undefined),c=$('Ledger Context').first().json;\nif(rows.length!==1||rows[0].id!==1||rows[0].kind!=='control'||rows[0].request_id!=='__booking_ledger_mutex_v1__')throw Error('LEDGER_CONTROL_INVALID_MANUAL_REVIEW');\nconst r=rows[0],free=r.state==='FREE'&&r.owner==='',held=r.state==='HELD'&&typeof r.owner==='string'&&r.owner.length>0;\nif(!free&&!held)throw Error('LEDGER_CONTROL_INVALID_MANUAL_REVIEW');\nreturn [{json:{...c,control_owned:held&&r.owner===c.execution_owner}}];"
+      },
+      "id": "4058d346-84fc-4fe4-b7be-ddc79c2d7ab7",
+      "name": "Require Control Ownership",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2912,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tSZRK7rdFFFz937e",
+          "cachedResultName": "saeh_erp_booking_ledger"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "kind",
+              "keyValue": "booking"
+            },
+            {
+              "keyName": "={{ $('Ledger Context').first().json.action === 'submit' ? 'customer_scope' : 'request_id' }}",
+              "keyValue": "={{ $('Ledger Context').first().json.action === 'submit' ? $('Ledger Context').first().json.customer_scope : $('Ledger Context').first().json.request_id }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "6d8a3f6f-a6be-4062-ab17-ae1d9dbc8ce9",
+      "name": "Read Booking Attempts",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3920,
+        240
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const c=$('Ledger Context').first().json,rows=$input.all().map(x=>x.json).filter(r=>r.id!==undefined);\nconst isClosedTestAttempt = row => row.kind === 'booking' && row.state === 'UNKNOWN' &&\n  String(row.reason ?? '').startsWith('OPERATOR_CLOSED_TEST_ONLY|') &&\n  ['', '[]'].includes(String(row.booking_ids ?? '').trim());\nconst exact = rows.filter(row => row.request_id === c.request_id);\nif (exact.length > 1) throw Error('LEDGER_DUPLICATE_ROWS_MANUAL_RECONCILIATION');\nconst r = exact[0];\nif (c.action === 'submit') {\n  if (rows.some(row => row.customer_scope !== c.customer_scope ||\n      !['SUBMITTING', 'UNKNOWN', 'CONFIRMED', 'REJECTED'].includes(row.state))) {\n    throw Error('ERP_LEDGER_SCOPE_CONFLICT');\n  }\n  const unresolved = rows.find(row => row.request_id !== c.request_id &&\n    ['SUBMITTING', 'UNKNOWN'].includes(row.state) && !isClosedTestAttempt(row));\n  const sameConfirmed = rows.find(row => row.request_id !== c.request_id &&\n    row.state === 'CONFIRMED' && row.payload_hash === c.payload_hash);\n  const blocked = unresolved ?? sameConfirmed;\n  if (blocked) return [{ json: { ...c, insert: false, settle: false, existing_state: blocked.state,\n    row_id: blocked.id, reserved: false, reason: 'ERP_EXISTING_BOOKING_REQUIRES_RECONCILIATION' } }];\n}\nif(r&&r.payload_hash!==c.payload_hash)throw Error('LEDGER_APPROVAL_PAYLOAD_CONFLICT');\nif(r&&!['SUBMITTING','UNKNOWN','CONFIRMED','REJECTED'].includes(r.state))throw Error('LEDGER_UNRECOGNIZED_STATE');\nif(c.action==='reserve'||c.action==='submit')return [{json:{...c,insert:!r,settle:false,existing_state:r?.state||'',row_id:r?.id||0,reserved:false,reason:r?'EXISTING_ATTEMPT_NO_RETRY':'NEW_ATTEMPT'}}];\nif(!r||r.owner!==c.claim_owner)throw Error('LEDGER_SETTLE_OWNER_MISMATCH');\nif(r.state!=='SUBMITTING')return [{json:{...c,insert:false,settle:false,row_id:r.id,existing_state:r.state,reserved:false,reason:'FINAL_STATE_REQUIRES_MANUAL_RECONCILIATION'}}];\nreturn [{json:{...c,insert:false,settle:true,row_id:r.id,reserved:false,reason:'SETTLE_PENDING'}}];"
+      },
+      "id": "4f8a54ed-0d1a-4501-af5b-1f3cbbfd902e",
+      "name": "Decide Ledger Transition",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4144,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.insert }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7485e5a5-e0ad-47ff-9859-c86fdf8485c3",
+      "name": "New Attempt?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4368,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tSZRK7rdFFFz937e",
+          "cachedResultName": "saeh_erp_booking_ledger"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "kind": "booking",
+            "request_id": "={{ $json.request_id }}",
+            "payload_hash": "={{ $json.payload_hash }}",
+            "state": "SUBMITTING",
+            "owner": "={{ $json.execution_owner }}",
+            "booking_ids": "[]",
+            "reason": "Reserved before transmission; no automatic retry",
+            "submitted_at": "={{ new Date().toISOString() }}",
+            "resolved_at": null,
+            "customer_scope": "={{ $json.customer_scope }}"
+          },
+          "schema": [
+            {
+              "id": "kind",
+              "displayName": "kind",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "request_id",
+              "displayName": "request_id",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payload_hash",
+              "displayName": "payload_hash",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "owner",
+              "displayName": "owner",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "booking_ids",
+              "displayName": "booking_ids",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "submitted_at",
+              "displayName": "submitted_at",
+              "type": "dateTime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resolved_at",
+              "displayName": "resolved_at",
+              "type": "dateTime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_scope",
+              "displayName": "customer_scope",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "optimizeBulk": false
+        }
+      },
+      "id": "564b5dbb-2122-4788-bc83-4e828e387d5a",
+      "name": "Persist SUBMITTING",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4816,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tSZRK7rdFFFz937e",
+          "cachedResultName": "saeh_erp_booking_ledger"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "kind",
+              "keyValue": "booking"
+            },
+            {
+              "keyName": "request_id",
+              "keyValue": "={{ $('Ledger Context').first().json.request_id }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "5e5ebe02-4853-4537-bf6f-ca3f5b752c5c",
+      "name": "Read Persisted Attempt",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        5040,
+        144
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const c=$('Decide Ledger Transition').first().json,rows=$input.all().map(x=>x.json).filter(r=>r.id!==undefined);\nconst expected=c.insert?'SUBMITTING':c.outcome,owner=c.insert?c.execution_owner:c.claim_owner;\nif(rows.length!==1||rows[0].state!==expected||rows[0].owner!==owner||rows[0].payload_hash!==c.payload_hash)throw Error('LEDGER_PERSISTENCE_UNCERTAIN_MANUAL_RECONCILIATION');\nif(c.settle&&rows[0].booking_ids!==c.booking_ids)throw Error('LEDGER_RESULT_PERSISTENCE_MISMATCH');\nreturn [{json:{request_id:c.request_id,row_id:rows[0].id,payload_hash:c.payload_hash,claim_owner:owner,state:expected,reserved:c.insert,may_submit:false,reason:'LEDGER_TRANSITION_VERIFIED'}}];"
+      },
+      "id": "3a4cc7d9-2efc-49f0-ad51-7478b4cbf463",
+      "name": "Verify Durable Transition",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5264,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:$input.first().json}];"
+      },
+      "id": "6f21b725-81f7-422d-a00d-47df8b1e6ba7",
+      "name": "Retain Ledger Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5488,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tSZRK7rdFFFz937e",
+          "cachedResultName": "saeh_erp_booking_ledger"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyValue": "1"
+            },
+            {
+              "keyName": "kind",
+              "keyValue": "control"
+            },
+            {
+              "keyName": "state",
+              "keyValue": "HELD"
+            },
+            {
+              "keyName": "owner",
+              "keyValue": "={{ $('Ledger Context').first().json.execution_owner }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "state": "FREE",
+            "owner": "",
+            "reason": "Reservation complete; uncertain booking states remain blocked"
+          },
+          "schema": [
+            {
+              "id": "state",
+              "displayName": "state",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "owner",
+              "displayName": "owner",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dffab1ef-0ad8-4266-825b-192880fb2612",
+      "name": "Release Own Control",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        5824,
+        224
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tSZRK7rdFFFz937e",
+          "cachedResultName": "saeh_erp_booking_ledger"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyValue": "1"
+            },
+            {
+              "keyName": "kind",
+              "keyValue": "control"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "559ae5a5-ce27-48ea-97f7-e6829516059f",
+      "name": "Read Released Control",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        6048,
+        224
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows=$input.all().map(x=>x.json).filter(r=>r.id!==undefined);\nif(rows.length!==1||rows[0].id!==1||rows[0].kind!=='control'||rows[0].request_id!=='__booking_ledger_mutex_v1__')throw Error('LEDGER_RELEASE_NOT_VERIFIED');\nconst r=rows[0],free=r.state==='FREE'&&r.owner==='',nextOwner=r.state==='HELD'&&typeof r.owner==='string'&&r.owner!==''&&r.owner!==String($execution.id);\nif(!free&&!nextOwner)throw Error('LEDGER_RELEASE_NOT_VERIFIED');\nreturn [{json:{...$('Retain Ledger Result').first().json,may_submit:false}}];"
+      },
+      "id": "c2d1c095-1303-4417-a217-7f99dad49d2b",
+      "name": "Return Non-Sending Ledger Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6272,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.settle }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "faa6a774-d520-4d3d-a692-91509d6c440b",
+      "name": "Settle Pending Attempt?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4592,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tSZRK7rdFFFz937e",
+          "cachedResultName": "saeh_erp_booking_ledger"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyValue": "={{ $('Decide Ledger Transition').first().json.row_id }}"
+            },
+            {
+              "keyName": "kind",
+              "keyValue": "booking"
+            },
+            {
+              "keyName": "request_id",
+              "keyValue": "={{ $('Ledger Context').first().json.request_id }}"
+            },
+            {
+              "keyName": "state",
+              "keyValue": "SUBMITTING"
+            },
+            {
+              "keyName": "owner",
+              "keyValue": "={{ $('Ledger Context').first().json.claim_owner }}"
+            },
+            {
+              "keyName": "payload_hash",
+              "keyValue": "={{ $('Ledger Context').first().json.payload_hash }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "state": "={{ $('Ledger Context').first().json.outcome }}",
+            "booking_ids": "={{ $('Ledger Context').first().json.booking_ids }}",
+            "reason": "={{ $('Ledger Context').first().json.outcome === 'UNKNOWN' ? 'Ambiguous result; human reconciliation required; never auto-retry' : 'Caller supplied validated ERP confirmation' }}",
+            "resolved_at": "={{ new Date().toISOString() }}"
+          },
+          "schema": [
+            {
+              "id": "state",
+              "displayName": "state",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "booking_ids",
+              "displayName": "booking_ids",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resolved_at",
+              "displayName": "resolved_at",
+              "type": "dateTime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b30c415d-fcae-48d7-9afd-640ce348ff9f",
+      "name": "Persist Final Outcome",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4816,
+        240
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const c=$input.first().json;return [{json:{request_id:c.request_id,payload_hash:c.payload_hash,state:c.existing_state,reserved:false,may_submit:false,reason:c.reason}}];"
+      },
+      "id": "affa804e-9730-498c-92f7-2973eed921f9",
+      "name": "Existing Attempt No Retry",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5264,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) throw new Error('LEDGER_ONE_REQUEST_REQUIRED');\nconst request = items[0].json;\nif (request.action === 'submit') {\n  if (request.test_mode !== false) throw new Error('ERP_BOOKING_DISABLED_IN_TEST_MODE');\n  const tripType = request.payload?.trip_type;\n  if (!['onewayTrip', 'roundTrip', 'multiStop'].includes(tripType)) throw new Error('ERP_BOOKING_TYPE_UNSUPPORTED');\n  if (typeof request.instance_id !== 'string' || !request.instance_id.trim()) throw new Error('LEDGER_INVALID_IDENTITY');\n  if (typeof request.chat_id !== 'string' || !/^wa\\|/.test(request.chat_id.trim())) throw new Error('ERP_CHAT_IDENTITY_INVALID');\n  if (!/^[1-9][0-9]*$/.test(String(request.approval_row_id ?? '').trim())) throw new Error('LEDGER_APPROVAL_ROW_REQUIRED');\n\n  const restrictToTest = request.restrict_whatsapp_to_test_numbers !== false;\n  const authorizedTestChatId = String(request.authorized_test_chat_id ?? '').trim();\n  if (restrictToTest) {\n    if (!authorizedTestChatId || request.chat_id.trim() !== authorizedTestChatId) {\n      throw new Error('ERP_RESTRICTED_TO_TEST_IDENTITY');\n    }\n  }\n\n  let tripDate = '', tripTime = '';\n  if (tripType === 'multiStop') {\n    const firstLeg = Array.isArray(request.payload?.trips) ? request.payload.trips[0] : null;\n    tripDate = String(firstLeg?.trip_date ?? '').trim();\n    tripTime = String(firstLeg?.trip_time ?? '').trim();\n  } else {\n    tripDate = String(request.payload?.start_date ?? '').trim();\n    tripTime = String(request.payload?.arrival_time ?? '').trim();\n  }\n  const tripAt = Date.parse(tripDate + 'T' + tripTime + ':00+03:00');\n  if (!Number.isFinite(tripAt) || tripAt < Date.now() - 15 * 60 * 1000) {\n    throw new Error('ERP_PAST_TRIP_TIME_BLOCKED');\n  }\n\n  const request_id = JSON.stringify([\n    'alsaeh-booking-v1',\n    request.instance_id.trim(),\n    request.chat_id.trim(),\n    String(request.approval_row_id).trim(),\n  ]);\n  const dispatch_authorization = {\n    contract: 'alsaeh-erp-production-v1',\n    request_id,\n    test_mode: false,\n    restrict_whatsapp_to_test_numbers: restrictToTest,\n    authorized_test_chat_id: authorizedTestChatId,\n  };\n  return [{ json: { ...request, erp_dispatch_authorized: true, dispatch_authorization } }];\n}\nreturn items;"
+      },
+      "id": "7d0403c9-2b29-472a-95be-a7c8dbe684f7",
+      "name": "Guard ERP Transport",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.action === 'submit' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9bb8a811-c578-4a2a-a5b5-9240f7ac1c69",
+      "name": "Is ERP Submission?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "saeh_chat_history",
+          "mode": "id",
+          "value": "7fqRkUVUD8icWZSx"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "keyValue": "={{ $('Ledger Context').first().json.chat_id }}"
+            },
+            {
+              "keyName": "role",
+              "keyValue": "user"
+            },
+            {
+              "keyName": "telegram_update_id",
+              "condition": "isNotEmpty"
+            },
+            {
+              "keyName": "telegram_message_at",
+              "condition": "gte",
+              "keyValue": "={{ $('Ledger Context').first().json.approval_received_at }}"
+            }
+          ]
+        },
+        "returnAll": true,
+        "orderBy": true,
+        "orderByColumn": "telegram_message_at"
+      },
+      "id": "547bfec9-e0ae-4a18-9390-481acc627c66",
+      "name": "Read ERP Approval Receipts",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1344,
+        192
+      ],
+      "retryOnFail": true,
+      "alwaysOutputData": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const context = $('Ledger Context').first().json;\nconst rawItems = $input.all().map(item => item.json);\nif (rawItems.some(row => row && Object.hasOwn(row, 'error'))) throw Error('ERP_APPROVAL_HISTORY_INCOMPLETE');\nconst rows = rawItems.filter(row => row && row.id !== undefined);\nif (!rows.length || rows.length >= 10000) throw Error('ERP_APPROVAL_HISTORY_INCOMPLETE');\nconst approvalAt = Date.parse(context.approval_received_at);\nconst matches = rows.filter(row => String(row.id) === context.approval_receipt_id);\nconst approval = matches[0];\nif (matches.length !== 1 || approval.provider !== 'evolution' ||\n    approval.provider_instance !== context.instance_id ||\n    approval.chat_id !== context.chat_id || approval.role !== 'user' ||\n    approval.processing_state !== 'CLAIMED' ||\n    String(approval.processor_id) !== context.caller_execution_id ||\n    !approval.provider_message_id || Date.parse(approval.telegram_message_at) !== approvalAt) {\n  throw Error('ERP_APPROVAL_OWNERSHIP_NOT_VERIFIED');\n}\nconst approvalOrder = Number.isSafeInteger(Number(approval.telegram_update_id)) ? Number(approval.telegram_update_id) : Number(approval.id);\nconst byProviderMsg = new Map();\nfor (const row of rows) {\n  const time = Date.parse(row.telegram_message_at);\n  if (row.chat_id !== context.chat_id || row.provider_instance !== context.instance_id ||\n      !Number.isSafeInteger(Number(row.id)) || Number(row.id) <= 0 || !Number.isFinite(time)) {\n    throw Error('ERP_APPROVAL_HISTORY_CONFLICT');\n  }\n  if (row.provider_message_id) {\n    const list = byProviderMsg.get(row.provider_message_id) || [];\n    list.push(row);\n    byProviderMsg.set(row.provider_message_id, list);\n  }\n  if (row.provider_message_id === approval.provider_message_id) continue;\n  const rowOrder = Number.isSafeInteger(Number(row.telegram_update_id)) ? Number(row.telegram_update_id) : Number(row.id);\n  if (time > approvalAt || (time === approvalAt && (rowOrder > approvalOrder || (rowOrder === approvalOrder && Number(row.id) > Number(approval.id))))) {\n    throw Error('ERP_APPROVAL_SUPERSEDED');\n  }\n}\nfor (const list of byProviderMsg.values()) {\n  if (list.length <= 1) continue;\n  list.sort((a, b) => Number(a.id) - Number(b.id));\n  const first = list[0];\n  if (list.some(r => r.provider_instance !== first.provider_instance || r.remote_jid !== first.remote_jid || Date.parse(r.telegram_message_at) !== Date.parse(first.telegram_message_at))) {\n    throw Error('ERP_APPROVAL_HISTORY_CONFLICT');\n  }\n  if (list.slice(1).some(r => ['CLAIMED', 'PROCESSED', 'UNKNOWN', 'REQUIRES_RECONCILIATION'].includes(r.processing_state))) {\n    throw Error('ERP_APPROVAL_DUPLICATE_ATTEMPT_CONFLICT');\n  }\n}\nreturn [{ json: context }];"
+      },
+      "id": "5285bf2b-6520-4710-bc0f-59bc65682a33",
+      "name": "Require Current ERP Approval",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Ledger Context').first().json.action === 'submit' && $json.reserved === true && $json.state === 'SUBMITTING' && $json.claim_owner === String($execution.id) && Number.isSafeInteger($json.row_id) && $json.row_id > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8fcb3e95-69e8-4cd2-87a3-ed4609a2d890",
+      "name": "ERP Dispatch Reserved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6560,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\nif ($('Ledger Context').first().json.action !== 'submit') return [{ json: row }];\nreturn [{ json: {\n  contract: 'alsaeh_erp_dispatch_v1', statusCode: 409,\n  body: { success: false, code: row.reason ?? 'ERP_LEDGER_RESERVATION_BLOCKED' },\n  request_id: row.request_id, ledger_state: row.state, may_submit: false\n} }];"
+      },
+      "id": "485b3d33-acc8-4979-a44b-6226fec68b5b",
+      "name": "Return Ledger Without Dispatch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6784,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ (() => {\n  const auth = $('Validate ERP Login').first().json;\n  if (auth.erp_auth_ok !== true || auth.auth_execution_id !== String($execution.id) ||\n      !Number.isSafeInteger(auth.expires_at_ms) || Date.now() >= auth.expires_at_ms - 30000) throw Error('ERP_AUTH_EXPIRED_OR_INVALID_NO_POST');\n  const context = $('Ledger Context').first().json;\n  const claim = $('Return Non-Sending Ledger Result').first().json;\n  const pricedAt = Date.parse(context.prices_fetched_at);\n  const authorization = context.dispatch_authorization;\n  const restrictionOk = context.restrict_whatsapp_to_test_numbers === false ||\n    (!!context.authorized_test_chat_id && context.chat_id === context.authorized_test_chat_id);\n  const permitted = context.erp_dispatch_authorized === true &&\n    context.test_mode === false &&\n    restrictionOk &&\n    authorization?.contract === 'alsaeh-erp-production-v1' &&\n    authorization?.request_id === context.request_id;\n  if (!permitted || context.action !== 'submit' ||\n      claim.request_id !== context.request_id || claim.payload_hash !== context.payload_hash ||\n      claim.reserved !== true || claim.state !== 'SUBMITTING' ||\n      claim.claim_owner !== String($execution.id) || !Number.isSafeInteger(claim.row_id) ||\n      claim.row_id <= 0 || !Number.isFinite(pricedAt) || pricedAt > Date.now() ||\n      Date.now() - pricedAt > 60000) throw Error('ERP_DISPATCH_STALE_OR_DISABLED');\n  return 'https://alsaehgroup.com/api/v1/agent/bookings/transfer';\n})() }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "={{ (() => {\n  const auth = $('Validate ERP Login').first().json;\n  if (auth.erp_auth_ok !== true || auth.auth_execution_id !== String($execution.id) ||\n      !Number.isSafeInteger(auth.expires_at_ms) || Date.now() >= auth.expires_at_ms - 30000) {\n    throw Error('ERP_AUTH_EXPIRED_OR_INVALID_NO_POST');\n  }\n  const body = $('ERP Login - Fresh Token').first().json.body;\n  if (typeof body?.access_token !== 'string' || !body.access_token || /\\s/.test(body.access_token) ||\n      !/^bearer$/i.test(body.token_type || '')) throw Error('ERP_AUTH_RESPONSE_INVALID_NO_POST');\n  return 'Bearer ' + body.access_token;\n})() }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.parse($('Validate Ledger Input').first().json.payload_canonical) }}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "fa6e7725-9525-4822-a23d-349033ada690",
+      "name": "Submit Approved ERP Booking",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        7904,
+        -128
+      ],
+      "retryOnFail": false,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "function parseObject(value) {\n  if (value && typeof value === 'object' && !Array.isArray(value)) return value;\n  if (typeof value === 'string') { try { const parsed=JSON.parse(value); return parsed && typeof parsed==='object' && !Array.isArray(parsed) ? parsed : null; } catch(e) { return null; } }\n  return null;\n}\n\nconst ERP_FIELDS = {\n  onewayTrip:['pickup_manually','drop_off_manually','start_date','arrival_time','car_type','number','adults','gateway','lang','booking_source','total','flight_no','timing_arrival_flight','hotel','room_no','customer_notes','passenger','additional_passengers'],\n  roundTrip:['pickup_manually','drop_off_manually','start_date','arrival_time','car_type','number','adults','gateway','lang','booking_source','total_outbound','total_return','end_date','departure_time','flight_no','timing_arrival_flight','return_flight_no','return_timing_arrival_flight','hotel','room_no','customer_notes','passenger','additional_passengers'],\n  hourTrip:['pickup_manually','num_hours','start_date','arrival_time','car_type','adults','gateway','lang','booking_source','total','passenger'],\n  multiStop:['adults','gateway','lang','booking_source','customer_notes','passenger','trips']\n};\nfunction hasRequiredErpFields(p, trip) {\n  const isText = v => typeof v === 'string' && v.trim() !== '';\n  const isPositiveInt = v => typeof v === 'number' && Number.isInteger(v) && v > 0;\n  const isPositiveNumber = v => typeof v === 'number' && Number.isFinite(v) && v > 0;\n  const isAmount = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;\n  const isDate = v => {\n    if (!isText(v)) return false;\n    const m = /^([0-9]{4})-([0-9]{2})-([0-9]{2})$/.exec(v);\n    if (!m) return false;\n    const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));\n    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;\n  };\n  const isTime = v => isText(v) && /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(v);\n  const person = p && p.passenger;\n  const isPassenger = person && typeof person === 'object' && !Array.isArray(person)\n    && isText(person.full_name) && isText(person.phone);\n  if (!p || typeof p !== 'object' || Array.isArray(p)) return false;\n  if (p.trip_type !== undefined && p.trip_type !== trip) return false;\n  if (!isPositiveInt(p.adults) || !isText(p.gateway) || !isPassenger) return false;\n  if (trip === 'onewayTrip') {\n    return isText(p.pickup_manually) && isText(p.drop_off_manually)\n      && isDate(p.start_date) && isTime(p.arrival_time) && isText(p.car_type)\n      && isPositiveInt(p.number) && isAmount(p.total);\n  }\n  if (trip === 'roundTrip') {\n    return isText(p.pickup_manually) && isText(p.drop_off_manually)\n      && isDate(p.start_date) && isTime(p.arrival_time)\n      && isDate(p.end_date) && isTime(p.departure_time) && isText(p.car_type)\n      && isPositiveInt(p.number) && isAmount(p.total_outbound) && isAmount(p.total_return);\n  }\n  if (trip === 'hourTrip') {\n    return isText(p.pickup_manually) && isPositiveNumber(p.num_hours)\n      && isDate(p.start_date) && isTime(p.arrival_time) && isText(p.car_type)\n      && isAmount(p.total);\n  }\n  if (trip === 'multiStop') {\n    if (!Array.isArray(p.trips) || p.trips.length < 2) return false;\n    return p.trips.every(leg => leg && typeof leg === 'object' && !Array.isArray(leg)\n      && isText(leg.pickup_manually) && isText(leg.drop_off_manually)\n      && isDate(leg.trip_date) && isTime(leg.trip_time) && isText(leg.car_type)\n      && isPositiveInt(leg.number) && isAmount(leg.total));\n  }\n  return false;\n}\nfunction cleanPayload(value, trip) {\n  const source=parseObject(value);\n  if(!source)return null;\n  if(source.trip_type!==undefined&&source.trip_type!==trip)return null;\n  const out={},allowed=ERP_FIELDS[trip]||[];\n  const copy=(obj,keys)=>{\n    if(!obj||typeof obj!=='object'||Array.isArray(obj))return null;\n    const result={};\n    for(const k of keys){const v=obj[k];if(v===undefined||v===null||(typeof v==='string'&&!v.trim()))continue;if(typeof v==='object')return null;result[k]=v;}\n    return result;\n  };\n  for(const k of allowed){\n    const v=source[k];if(v===undefined||v===null||(typeof v==='string'&&!v.trim()))continue;\n    if(k==='passenger'){const item=copy(v,['full_name','phone','email','country_code','identity_number','nationality']);if(item===null)return null;if(Object.keys(item).length)out.passenger=item;}\n    else if(k==='additional_passengers'){if(!Array.isArray(v))return null;const list=[];for(const x of v){const item=copy(x,['name','identity_number','nationality']);if(item===null)return null;if(Object.keys(item).length)list.push(item);}if(list.length)out.additional_passengers=list;}\n    else if(k==='trips'){if(!Array.isArray(v)||!v.length)return null;const list=[];for(const x of v){const item=copy(x,['pickup_manually','drop_off_manually','trip_date','trip_time','car_type','number','total','flight_no','hotel']);if(item===null||!Object.keys(item).length)return null;list.push(item);}out.trips=list;}\n    else {if(typeof v==='object')return null;out[k]=v;}\n  }\n  out.trip_type=trip;return hasRequiredErpFields(out,trip)?out:null;\n}\nfunction stable(value) {\n  if(Array.isArray(value))return '['+value.map(stable).join(',')+']';\n  if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+stable(value[k])).join(',')+'}';\n  return JSON.stringify(value);\n}\nfunction validBookingId(value) {\n  if(typeof value==='number'&&Number.isSafeInteger(value)&&value>0)return String(value);\n  if(typeof value==='string'){\n    const id=value.trim();\n    if(/^[1-9][0-9]{0,19}$/.test(id))return id;\n  }\n  return '';\n}\nfunction verifyErpStep(step, expectedPayload, expectedTrip) {\n  const input=parseObject(step?.action?.toolInput),raw=input?.booking_payload??input;\n  const expected=cleanPayload(expectedPayload,expectedTrip),actual=cleanPayload(raw,expectedTrip);\n  if(!expected||!actual||stable(expected)!==stable(actual))return {ok:false,reason:'submitted_payload_mismatch'};\n  const observation=parseObject(step?.observation);\n  if(!observation)return {ok:false,reason:'response_not_json'};\n  const status=Number(observation.statusCode??observation.status_code??observation.status);\n  if(!Number.isFinite(status)||status<200||status>=300)return {ok:false,reason:'http_not_success'};\n  const body=parseObject(observation.body??observation.data??observation);\n  if(!body||body.success!==true||!body.data||body.data.status!=='confirmed'||!Array.isArray(body.data.bookings))return {ok:false,reason:'body_not_confirmed'};\n  const bookings=body.data.bookings,ids=bookings.map(b=>validBookingId(b?.booking_id));\n  if(!ids.length||ids.some(id=>!id)||new Set(ids).size!==ids.length)return {ok:false,reason:'booking_ids_missing_or_duplicate'};\n  if((expectedTrip==='onewayTrip'||expectedTrip==='hourTrip')&&bookings.length!==1)return {ok:false,reason:'unexpected_booking_count'};\n  if(expectedTrip==='roundTrip'){\n    if(bookings.length!==2)return {ok:false,reason:'round_trip_booking_count'};\n    const kinds=bookings.map(b=>String(b?.trip_type??'').toLowerCase()).sort();\n    if(kinds[0]!=='outbound'||kinds[1]!=='return')return {ok:false,reason:'round_trip_ids_not_split_by_leg'};\n  }\n  if(expectedTrip==='multiStop'){\n    if(!Array.isArray(expected.trips)||expected.trips.length<2)return {ok:false,reason:'multi_stop_payload_missing_trips'};\n    if(bookings.length!==expected.trips.length)return {ok:false,reason:'multi_stop_booking_count_mismatch'};\n  }\n  const amountMatches = (actualAmount, expectedAmount) =>\n    (typeof actualAmount === 'number' || (typeof actualAmount === 'string' && /^[0-9]+(?:\\.[0-9]+)?$/.test(actualAmount)))\n    && Number.isFinite(Number(actualAmount)) && Math.abs(Number(actualAmount) - expectedAmount) < 1e-8;\n  const legMatches = (leg, kind, date, time, amount) => {\n    const actualTime = typeof leg?.arrival_time === 'string' ? leg.arrival_time.replace(/^(\\d{2}:\\d{2}):00$/, '$1') : '';\n    return leg?.trip_type === kind && leg.start_date === date && actualTime === time && amountMatches(leg.total, amount);\n  };\n  if (expectedTrip === 'roundTrip') {\n    const outbound = bookings.find(leg => leg?.trip_type === 'outbound');\n    const inbound = bookings.find(leg => leg?.trip_type === 'return');\n    if (!legMatches(outbound, 'outbound', expected.start_date, expected.arrival_time, expected.total_outbound)\n        || !legMatches(inbound, 'return', expected.end_date, expected.departure_time, expected.total_return)\n        || !amountMatches(body.data.total, expected.total_outbound + expected.total_return)) {\n      return {ok:false,reason:'response_trip_details_mismatch'};\n    }\n  } else if (expectedTrip === 'onewayTrip' || expectedTrip === 'hourTrip') {\n    if (!legMatches(bookings[0], expectedTrip, expected.start_date, expected.arrival_time, expected.total)\n        || !amountMatches(body.data.total, expected.total)) {\n      return {ok:false,reason:'response_trip_details_mismatch'};\n    }\n  } else if (expectedTrip === 'multiStop') {\n    if (!bookings.every((leg, index) => {\n      const expectedLeg = expected.trips[index];\n      return legMatches(leg, 'multiStop', expectedLeg.trip_date, expectedLeg.trip_time, expectedLeg.total);\n    }) || !amountMatches(body.data.total, expected.trips.reduce((sum, leg) => sum + leg.total, 0))) return {ok:false,reason:'response_trip_details_mismatch'};\n  } else {\n    return {ok:false,reason:'unsupported_erp_trip'};\n  }\n  return {ok:true,ids,body:body.data,payload:expected,trip:expectedTrip};\n}\n\nconst context = $('Ledger Context').first().json;\nconst reservation = $('Return Non-Sending Ledger Result').first().json;\nif (context.action !== 'submit' || reservation.reserved !== true ||\n    reservation.state !== 'SUBMITTING' || reservation.claim_owner !== String($execution.id) ||\n    !Number.isSafeInteger(reservation.row_id)) throw Error('ERP_LEDGER_RESERVATION_REQUIRED');\nconst payload = JSON.parse($('Validate Ledger Input').first().json.payload_canonical);\nfunction sanitizeDiagText(value, maxLen = 220) {\n  let s = String(value ?? '').replace(/[\\r\\n\\t]+/g, ' ').replace(/\\s{2,}/g, ' ').trim();\n  if (!s) return '';\n  s = s.replace(/Bearer\\s+[A-Za-z0-9._-]+/gi, 'Bearer [REDACTED]');\n  s = s.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}/g, '[REDACTED_EMAIL]');\n  s = s.replace(/\\+?\\d[\\d\\s()-]{6,16}\\d/g, '[REDACTED_PHONE]');\n  if (s.length > maxLen) s = s.slice(0, maxLen - 3) + '...';\n  return s;\n}\nfunction sanitizeValidationErrors(errors) {\n  if (!errors || typeof errors !== 'object') return null;\n  const out = {};\n  const entries = Array.isArray(errors)\n    ? errors.slice(0, 8).map((v, i) => ['item_' + i, v])\n    : Object.entries(errors).slice(0, 8);\n  for (const [k, v] of entries) {\n    const safeKey = String(k).replace(/[^A-Za-z0-9_.\\-\\[\\]]/g, '').slice(0, 64);\n    if (!safeKey || /password|token|secret|auth|cookie/i.test(safeKey)) continue;\n    if (Array.isArray(v)) {\n      const msgs = v.slice(0, 4).map(x => sanitizeDiagText(x, 120)).filter(Boolean);\n      if (msgs.length) out[safeKey] = msgs;\n    } else if (v && typeof v === 'object') {\n      const txt = sanitizeDiagText(JSON.stringify(v), 140);\n      if (txt) out[safeKey] = txt;\n    } else {\n      const txt = sanitizeDiagText(v, 140);\n      if (txt) out[safeKey] = txt;\n    }\n  }\n  return Object.keys(out).length ? out : null;\n}\nfunction containsAnyBookingId(node, depth = 0) {\n  if (!node || typeof node !== 'object' || depth > 5) return false;\n  if (Array.isArray(node)) return node.some(item => containsAnyBookingId(item, depth + 1));\n  for (const [k, v] of Object.entries(node)) {\n    if ((k === 'booking_id' || k === 'bookingId') && validBookingId(v)) return true;\n    if (k === 'bookings' && Array.isArray(v) && v.length > 0) return true;\n    if (v && typeof v === 'object' && containsAnyBookingId(v, depth + 1)) return true;\n  }\n  return false;\n}\n\nconst responseItems = $input.all();\nconst response = responseItems.length === 1 ? responseItems[0].json : null;\nconst rawStatus = Number(response?.statusCode ?? response?.status_code ?? response?.status);\nconst hasHttpStatus = Number.isInteger(rawStatus) && rawStatus >= 100 && rawStatus <= 599;\nconst parsedBody = parseObject(response?.body ?? response?.data);\nconst verified = Number.isInteger(response?.statusCode) && response.body && typeof response.body === 'object'\n  ? verifyErpStep({ action: { toolInput: { booking_payload: payload } }, observation: response },\n      payload, payload.trip_type)\n  : { ok: false, reason: response?.erp_auth_ok === false ? 'auth_failed' : (hasHttpStatus ? 'response_body_invalid' : 'no_http_response') };\n\nconst erpMessage = sanitizeDiagText(parsedBody?.message ?? parsedBody?.error ?? '', 200);\nconst validationErrors = sanitizeValidationErrors(parsedBody?.errors ?? parsedBody?.data?.errors);\nconst isDeterministicRejection = response?.erp_auth_ok !== false\n  && hasHttpStatus\n  && [400, 404, 409, 422].includes(rawStatus)\n  && parsedBody !== null\n  && parsedBody.success === false\n  && parsedBody?.data?.status !== 'confirmed'\n  && !containsAnyBookingId(parsedBody);\n\nconst result = {\n  row_id: reservation.row_id,\n  request_id: reservation.request_id,\n  owner: reservation.claim_owner,\n  payload_hash: reservation.payload_hash,\n  outcome: verified.ok ? 'CONFIRMED' : (isDeterministicRejection ? 'REJECTED' : 'UNKNOWN'),\n  booking_ids: JSON.stringify(verified.ok ? verified.ids : []),\n  contract: 'alsaeh_erp_dispatch_v1',\n  statusCode: verified.ok || isDeterministicRejection || hasHttpStatus ? rawStatus : 503,\n  body: { success: false, code: 'ERP_RESULT_UNKNOWN' },\n  diagnostic: {\n    http_status: hasHttpStatus ? rawStatus : null,\n    failure_reason: verified.ok ? '' : (isDeterministicRejection ? 'erp_validation_rejected' : (verified.reason || sanitizeDiagText(response?.error?.message || response?.message || 'erp_response_uncertain', 140))),\n    ...(erpMessage ? { erp_message: erpMessage } : {}),\n    ...(validationErrors ? { validation_errors: validationErrors } : {}),\n  },\n  ledger_reason: '',\n};\nif (response?.erp_auth_ok === false && response?.booking_transmitted === false) {\n  result.outcome = 'UNKNOWN';\n  result.statusCode = hasHttpStatus ? rawStatus : 503;\n  result.body = { success: false, code: 'ERP_AUTHENTICATION_FAILED_NO_DISPATCH' };\n  result.diagnostic = { http_status: hasHttpStatus ? rawStatus : null, failure_reason: 'ERP_AUTHENTICATION_FAILED_NO_DISPATCH' };\n  result.ledger_reason = 'ERP authentication failed before HTTP dispatch';\n} else if (verified.ok) {\n  result.ledger_reason = 'ERP confirmation and identifiers verified';\n  result.body = { success: true, data: {\n    status: 'confirmed',\n    payment_status: ['paid', 'unpaid'].includes(verified.body.payment_status) ? verified.body.payment_status : undefined,\n    total: verified.body.total,\n    bookings: verified.body.bookings.map((booking, index) => ({\n      booking_id: verified.ids[index], trip_type: booking.trip_type, start_date: booking.start_date,\n      arrival_time: booking.arrival_time, total: booking.total\n    }))\n  } };\n} else if (isDeterministicRejection) {\n  result.body = {\n    success: false,\n    code: 'ERP_VALIDATION_REJECTED',\n    ...(erpMessage ? { message: erpMessage } : {}),\n    ...(validationErrors ? { errors: validationErrors } : {}),\n  };\n  const detailStr = erpMessage || (validationErrors ? JSON.stringify(validationErrors) : 'validation_rejected');\n  result.ledger_reason = sanitizeDiagText('ERP_REJECTED:' + rawStatus + ':' + detailStr, 240);\n} else {\n  result.body = {\n    success: false,\n    code: 'ERP_RESULT_UNKNOWN',\n    reason: result.diagnostic.failure_reason,\n    ...(erpMessage ? { message: erpMessage } : {}),\n    ...(validationErrors ? { errors: validationErrors } : {}),\n  };\n  const detailStr = result.diagnostic.failure_reason + (erpMessage ? ':' + erpMessage : '');\n  result.ledger_reason = sanitizeDiagText('ERP_UNKNOWN:' + (hasHttpStatus ? rawStatus : 'NO_HTTP') + ':' + detailStr, 240);\n}\nreturn [{ json: result }];"
+      },
+      "id": "9e69f18d-8c26-49da-812f-b16852add6f3",
+      "name": "Classify ERP Submission",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8128,
+        32
+      ],
+      "retryOnFail": false,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tSZRK7rdFFFz937e",
+          "cachedResultName": "saeh_erp_booking_ledger"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyValue": "={{ $('Classify ERP Submission').first().json.row_id }}"
+            },
+            {
+              "keyName": "kind",
+              "keyValue": "booking"
+            },
+            {
+              "keyName": "request_id",
+              "keyValue": "={{ $('Classify ERP Submission').first().json.request_id }}"
+            },
+            {
+              "keyName": "state",
+              "keyValue": "SUBMITTING"
+            },
+            {
+              "keyName": "owner",
+              "keyValue": "={{ $('Classify ERP Submission').first().json.owner }}"
+            },
+            {
+              "keyName": "payload_hash",
+              "keyValue": "={{ $('Classify ERP Submission').first().json.payload_hash }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "state": "={{ $('Classify ERP Submission').first().json.outcome }}",
+            "booking_ids": "={{ $('Classify ERP Submission').first().json.booking_ids }}",
+            "reason": "={{ $('Classify ERP Submission').first().json.ledger_reason || ($('Classify ERP Submission').first().json.outcome === 'CONFIRMED' ? 'ERP confirmation and identifiers verified' : 'Uncertain ERP submission: reconcile before retry') }}",
+            "resolved_at": "={{ new Date().toISOString() }}"
+          },
+          "schema": [
+            {
+              "id": "state",
+              "displayName": "state",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "booking_ids",
+              "displayName": "booking_ids",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resolved_at",
+              "displayName": "resolved_at",
+              "type": "dateTime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "28700216-9fcf-4647-b506-f943dba554b6",
+      "name": "Persist ERP Submission Outcome",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        8352,
+        -32
+      ],
+      "retryOnFail": false,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tSZRK7rdFFFz937e",
+          "cachedResultName": "saeh_erp_booking_ledger"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "kind",
+              "keyValue": "booking"
+            },
+            {
+              "keyName": "request_id",
+              "keyValue": "={{ $('Ledger Context').first().json.request_id }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "509f35df-e98f-4499-8526-d21e21e20308",
+      "name": "Read Settled ERP Attempt",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        8576,
+        -112
+      ],
+      "retryOnFail": true,
+      "alwaysOutputData": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const claim = $('Return Non-Sending Ledger Result').first().json;\nreturn [{ json: { contract: 'alsaeh_erp_dispatch_v1', statusCode: 503,\n  body: { success: false, code: 'ERP_OUTCOME_PERSISTENCE_UNCERTAIN' },\n  request_id: claim.request_id, ledger_state: 'UNKNOWN', may_submit: false } }];"
+      },
+      "id": "a167d85e-f7af-4990-bbd3-b0901c41a111",
+      "name": "Return ERP Reconciliation Required",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8800,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = $('Classify ERP Submission').first().json;\nconst rows = $input.all().map(item => item.json).filter(row => row.id !== undefined);\nconst row = rows[0];\nif (rows.length !== 1 || row.id !== result.row_id || row.owner !== result.owner ||\n    row.request_id !== result.request_id || row.payload_hash !== result.payload_hash ||\n    row.state !== result.outcome || row.booking_ids !== result.booking_ids) {\n  return [{ json: { contract: 'alsaeh_erp_dispatch_v1', statusCode: 503,\n    body: { success: false, code: 'ERP_OUTCOME_PERSISTENCE_UNCERTAIN' },\n    request_id: result.request_id, ledger_state: 'UNKNOWN', may_submit: false } }];\n}\nreturn [{ json: { contract: result.contract, statusCode: result.statusCode, body: result.body,\n  diagnostic: result.diagnostic ?? null,\n  request_id: result.request_id, ledger_state: row.state, may_submit: false } }];"
+      },
+      "id": "d027a6aa-64c6-47a8-9141-4f388959eabf",
+      "name": "Return Verified ERP Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8800,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) throw Error('ERP_AUTH_SINGLE_ATTEMPT_REQUIRED');\nconst c = $('Ledger Context').first().json;\nconst r = $('Return Non-Sending Ledger Result').first().json;\nconst pricedAt = Date.parse(c.prices_fetched_at);\nconst authorization = c.dispatch_authorization;\nconst restrictionOk = c.restrict_whatsapp_to_test_numbers === false ||\n  (!!c.authorized_test_chat_id && c.chat_id === c.authorized_test_chat_id);\nconst permitted = c.erp_dispatch_authorized === true &&\n  c.test_mode === false &&\n  restrictionOk &&\n  authorization?.contract === 'alsaeh-erp-production-v1' &&\n  authorization?.request_id === c.request_id;\nif (c.action !== 'submit' || !permitted || r.reserved !== true ||\n    r.request_id !== c.request_id || r.payload_hash !== c.payload_hash ||\n    r.state !== 'SUBMITTING' || r.claim_owner !== String($execution.id) ||\n    !Number.isSafeInteger(r.row_id) || r.row_id <= 0 ||\n    !Number.isFinite(pricedAt) || pricedAt > Date.now() || Date.now() - pricedAt > 60000) {\n  throw Error('ERP_AUTH_DISPATCH_NOT_AUTHORIZED');\n}\nreturn [{json:{auth_started_at:Date.now(),auth_execution_id:String($execution.id)}}];"
+      },
+      "id": "ef072086-393b-4bb0-a121-1bae33eb8cfb",
+      "name": "Prepare ERP Authentication",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6784,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://alsaehgroup.com/api/auth/login",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "48a01038-9910-46eb-8763-ecfd9838fb7c",
+      "name": "ERP Login - Fresh Token",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        7008,
+        32
+      ],
+      "retryOnFail": false,
+      "onError": "continueErrorOutput",
+      "notes": "Encrypted Custom Auth injects email/password only at the fixed login endpoint. Fresh token per authorized attempt; no OAuth replay or persistent token cache. Execution retention is disabled.",
+      "credentials": {
+        "httpCustomAuth": {
+          "id": "CONFIGURE_YOUR_CREDENTIAL_ID",
+          "name": "ERP Custom HTTP Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items=$input.all();\nconst raw=items.length===1?items[0].json:{};\nconst body=raw.body && typeof raw.body==='object' && !Array.isArray(raw.body)?raw.body:{};\nconst start=$('Prepare ERP Authentication').first().json;\nconst now=Date.now();\nconst expires=typeof body.expires_in==='number'||(typeof body.expires_in==='string'&&/^[0-9]+$/.test(body.expires_in))?Number(body.expires_in):NaN;\nconst tokenPresent=typeof body.access_token==='string'&&body.access_token.length>0&&body.access_token.length<=16384&&!/\\s/.test(body.access_token);\nconst typePresent=typeof body.token_type==='string'&&/^bearer$/i.test(body.token_type);\nconst expiryPresent=Number.isSafeInteger(expires)&&expires>30&&Number.isSafeInteger(start.auth_started_at+expires*1000);\nconst error = raw.error;\nconst responseStatus = [\n  raw.statusCode, raw.status, raw.response?.statusCode, raw.response?.status,\n  error?.statusCode, error?.status, error?.httpCode,\n  error?.response?.statusCode, error?.response?.status, error?.cause?.statusCode,\n].map(value => typeof value === 'string' && /^\\d{3}$/.test(value) ? Number(value) : value)\n  .find(value => Number.isInteger(value) && value >= 100 && value <= 599) ?? 0;\nconst status = responseStatus;\nconst valid=items.length===1 && status>=200 && status<300 && body.status===1 &&\n  tokenPresent && typePresent && expiryPresent && !raw.error &&\n  start.auth_execution_id===String($execution.id) && Number.isSafeInteger(start.auth_started_at) &&\n  start.auth_started_at<=now && now<start.auth_started_at+expires*1000-30000;\nconst transportError = status === 0 && [\n  error?.code, error?.cause?.code, error?.context?.code,\n  raw.code, error?.message, error?.description, error, raw.message,\n].some(value => typeof value === 'string' &&\n  /\\b(?:EAI_AGAIN|ECONNABORTED|ECONNREFUSED|ECONNRESET|EHOSTUNREACH|ENETUNREACH|EPIPE|ESOCKETTIMEDOUT|ETIMEDOUT|UND_ERR_CONNECT_TIMEOUT|UND_ERR_HEADERS_TIMEOUT|UND_ERR_SOCKET)\\b/.test(value));\nconst transientError = !valid && (status === 408 || status === 429 || status >= 500 || transportError);\nconst loginAttempt=(Number.isInteger($runIndex) && $runIndex>=0 ? $runIndex : 0) + 1;\nconst shouldRetryLogin=transientError && loginAttempt < 3;\nreturn [{json:{erp_auth_ok:valid,http_status:status,access_token_present:tokenPresent,\n  token_type_present:typePresent,expires_in_present:expiryPresent,\n  auth_execution_id:String($execution.id),auth_checked_at_ms:now,\n  expires_at_ms:valid?start.auth_started_at+expires*1000:0,\n  retryable_transient:transientError,login_attempt:loginAttempt,should_retry_login:shouldRetryLogin,\n  reason:valid?'ERP_LOGIN_VALIDATED':(transientError?'ERP_LOGIN_TRANSIENT_FAILURE':'ERP_LOGIN_REJECTED_OR_INVALID'),\n  booking_transmitted:false}}];"
+      },
+      "id": "7367f36a-2e3a-4b38-b8b0-4dad8c5acb70",
+      "name": "Validate ERP Login",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7232,
+        32
+      ],
+      "retryOnFail": false,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ ({ erp_auth_ok: false, booking_transmitted: false, reason: \"ERP_AUTHENTICATION_FAILED_NO_DISPATCH\", statusCode: Number.isInteger($json.http_status) && $json.http_status >= 100 && $json.http_status <= 599 ? $json.http_status : 503 }) }}",
+        "options": {}
+      },
+      "id": "7d9372d3-c579-4386-9db4-1af93b2a6c77",
+      "name": "ERP Authentication Failed - No Dispatch",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        7904,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.erp_auth_ok === true && $json.auth_execution_id === String($execution.id) && Date.now() < $json.expires_at_ms - 30000 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3529b0d3-ded1-4022-a26b-6b50eff545c3",
+      "name": "ERP Authentication Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        7456,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.control_available }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "56e8123e-d586-414a-9a9f-257f429820b0",
+      "name": "Ledger Control Available?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2240,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.control_owned }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d1d32c6c-4125-4d6a-a884-c01424116a65",
+      "name": "Ledger Control Owned?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3136,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "id": "d89aa4bd-234e-40f6-be73-55f62ff74520",
+      "name": "Wait For Ledger Control",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3360,
+        192
+      ],
+      "webhookId": "CONFIGURE_YOUR_WEBHOOK_ID"
+    },
+    {
+      "parameters": {
+        "jsCode": "if(!Number.isInteger($runIndex)||$runIndex<0||$runIndex>=14){let owner='unknown',row='unknown';try{const rows=$('Read Ledger Control').all().map(i=>i.json).filter(r=>r.id!==undefined);if(rows.length===1){owner=String(rows[0].owner||'unknown').replace(/[^0-9]/g,'').slice(0,30)||'unknown';row=String(rows[0].id).replace(/[^0-9]/g,'').slice(0,20)||'unknown';}}catch{}throw Error('LEDGER_CONTROL_WAIT_LIMIT_NO_BOOKING_SUBMITTED_MANUAL_REVIEW; LOCK_ROW='+row+'; LOCK_OWNER='+owner+'; DO_NOT_AUTO_UNLOCK_OR_REPLAY');}return $input.all();"
+      },
+      "id": "c1bba9d7-7fe1-4adc-ab07-cff02cd70798",
+      "name": "Bound Ledger Control Wait",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3584,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.should_retry_login === true }}",
+              "operator": {
+                "operation": "equals",
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          }
+        },
+        "options": {}
+      },
+      "id": "alsaeh-retry-erp-login-if",
+      "name": "Retry Transient ERP Login?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        7680,
+        64
+      ],
+      "notes": "Retries read-only ERP login only on transient network/408/429/5xx errors (max 3 total attempts). Permanent 400/401/403/404/422 errors fail immediately without retry."
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "id": "alsaeh-wait-erp-login-retry",
+      "name": "Wait Before ERP Login Retry",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        7904,
+        320
+      ],
+      "webhookId": "CONFIGURE_YOUR_WEBHOOK_ID"
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "5e4455c1-84c1-43de-bdf1-14f9355ec476",
+      "name": "Validate and reserve control",
+      "nodeNames": [
+        "Validate Ledger Input",
+        "Hash Approved Payload",
+        "Ledger Context",
+        "Read Ledger Control",
+        "Verify Single Control Row",
+        "Conditionally Reserve Control",
+        "Read Control Ownership",
+        "Require Control Ownership",
+        "Guard ERP Transport",
+        "Is ERP Submission?",
+        "Read ERP Approval Receipts",
+        "Require Current ERP Approval",
+        "Ledger Control Available?",
+        "Ledger Control Owned?",
+        "Wait For Ledger Control",
+        "Bound Ledger Control Wait"
+      ],
+      "description": "Bounded wait before conditional claim; fresh price and ownership checks. Never auto-expire locks or replay booking submissions."
+    },
+    {
+      "id": "c2676a99-06ac-4a91-a834-61e67b48ade2",
+      "name": "Persist booking state",
+      "nodeNames": [
+        "Read Booking Attempts",
+        "Decide Ledger Transition",
+        "New Attempt?",
+        "Persist SUBMITTING",
+        "Settle Pending Attempt?",
+        "Persist Final Outcome",
+        "Read Persisted Attempt",
+        "Verify Durable Transition",
+        "Existing Attempt No Retry",
+        "Retain Ledger Result"
+      ],
+      "description": "Persist SUBMITTING or settle UNKNOWN/CONFIRMED; duplicates and payload conflicts stop for reconciliation."
+    },
+    {
+      "id": "fdf6ae59-550d-4f5e-9d8e-1386116e3a19",
+      "name": "Release only owned control",
+      "nodeNames": [
+        "Release Own Control",
+        "Read Released Control",
+        "Return Non-Sending Ledger Result"
+      ],
+      "description": "Verify release and return may_submit=false. No ERP request or automatic retry exists in this draft."
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}
